@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-hoshimori
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.orbitalstewardshipobservatory.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-hoshimori")
+  (:iri-base "https://itonami.cloud/ns/orbital-stewardship-observatory#")
+
+  (class :orbital-stewardship-observatory/OrbitalRegime
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/regimeCode :orbital-stewardship-observatory/altitudeBandKm :orbital-stewardship-observatory/isMonitored :orbital-stewardship-observatory/lastObservedAt])
+    (:invariant "Every OrbitalRegime must have a valid regimeCode and altitudeBandKm; isMonitored must be explicitly set.")
+    (:meaning "S-form specification for orbital regime classification and monitoring state."))
+
+  (class :orbital-stewardship-observatory/DebrisHazard
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/hazardClass :orbital-stewardship-observatory/estimatedMassKg :orbital-stewardship-observatory/collisionProbability :orbital-stewardship-observatory/detectedAt])
+    (:invariant "collisionProbability must be in [0.0, 1.0]; estimatedMassKg must be non-negative.")
+    (:meaning "S-form specification for debris hazard tracking and collision risk assessment."))
+
+  (class :orbital-stewardship-observatory/ServiceDependency
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/dependencyType :orbital-stewardship-observatory/resilienceScore :orbital-stewardship-observatory/isCritical :orbital-stewardship-observatory/lastAssessedAt])
+    (:invariant "postureLevel must be one of {nominal, elevated, critical}; hazardCount must be non-negative.")
+    (:meaning "S-form specification for aggregated stewardship and resilience posture computation."))
+
+  (class :orbital-stewardship-observatory/StewardshipPosture
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/postureLevel :orbital-stewardship-observatory/congestionIndex :orbital-stewardship-observatory/hazardCount :orbital-stewardship-observatory/assessedAt])
+    (:invariant "datomType must match a known observatory datom type; isVerified must be set before emission.")
+    (:meaning "S-form specification for observatory datom emission and verification."))
+
+  (class :orbital-stewardship-observatory/ObservationDatom
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/datomType :orbital-stewardship-observatory/sourceMethod :orbital-stewardship-observatory/isVerified :orbital-stewardship-observatory/emittedAt])
+    (:invariant "resilienceScore must be in [0.0, 1.0]; isCritical must be explicitly set.")
+    (:meaning "S-form specification for orbital service dependency and resilience scoring."))
+
+  (class :orbital-stewardship-observatory/SocialPublication
+    (:extends [:kotoba/Resource])
+    (:implements [:orbital-stewardship-observatory/DomainGovernedArtifact])
+    (:primary-key :orbital-stewardship-observatory/entityId)
+    (:required [:orbital-stewardship-observatory/entityId :orbital-stewardship-observatory/publicationTitle :orbital-stewardship-observatory/publicationBody :orbital-stewardship-observatory/isPublished :orbital-stewardship-observatory/publishedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A published social post or report derived from observatory findings, managed via the etzhayyim social-publication integration."))
+
+  (relation :orbital-stewardship-observatory/regimeContainsHazard
+    (:from :orbital-stewardship-observatory/OrbitalRegime)
+    (:to :orbital-stewardship-observatory/DebrisHazard)
+    (:foreign-key :orbital-stewardship-observatory/entityId))
+
+  (relation :orbital-stewardship-observatory/regimeDependsOnService
+    (:from :orbital-stewardship-observatory/OrbitalRegime)
+    (:to :orbital-stewardship-observatory/ServiceDependency)
+    (:foreign-key :orbital-stewardship-observatory/entityId))
+
+  (relation :orbital-stewardship-observatory/postureAssessesRegime
+    (:from :orbital-stewardship-observatory/StewardshipPosture)
+    (:to :orbital-stewardship-observatory/OrbitalRegime)
+    (:foreign-key :orbital-stewardship-observatory/entityId))
+
+  (relation :orbital-stewardship-observatory/datomObservesEntity
+    (:from :orbital-stewardship-observatory/ObservationDatom)
+    (:to :orbital-stewardship-observatory/OrbitalRegime)
+    (:foreign-key :orbital-stewardship-observatory/entityId))
+
+  (relation :orbital-stewardship-observatory/publicationReportsPosture
+    (:from :orbital-stewardship-observatory/SocialPublication)
+    (:to :orbital-stewardship-observatory/StewardshipPosture)
+    (:foreign-key :orbital-stewardship-observatory/entityId))
+
+  (action :orbital-stewardship-observatory/ingest-orbital-regime
+    (:target :orbital-stewardship-observatory/OrbitalRegime)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Ingests a new or updated orbital regime observation from the observatory data pipeline."))
+
+  (action :orbital-stewardship-observatory/flag-debris-hazard
+    (:target :orbital-stewardship-observatory/DebrisHazard)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a newly detected debris hazard and associates it with the relevant orbital regime."))
+
+  (action :orbital-stewardship-observatory/compute-stewardship-posture
+    (:target :orbital-stewardship-observatory/StewardshipPosture)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates regime, hazard, and dependency data to compute an updated stewardship posture."))
+
+  (action :orbital-stewardship-observatory/emit-observation-datom
+    (:target :orbital-stewardship-observatory/ObservationDatom)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Emits a new observation datom from a Kotoba method into the observatory record."))
+
+  (action :orbital-stewardship-observatory/publish-social-report
+    (:target :orbital-stewardship-observatory/SocialPublication)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates and publishes a social report derived from current stewardship posture data."))
+
+)

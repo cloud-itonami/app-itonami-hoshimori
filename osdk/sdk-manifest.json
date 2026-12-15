@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hoshimori-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiHoshimori",
+  "ontologySha256": "3de967583976846dc8b0bd8be85021595dbd9e4010f70915c275fee481266d35",
+  "ontologyMetadataSha256": "abad1eaad9d456710a2029c51de1b20b6114aba0493e000d47826b641b9c78be",
+  "sdkTreeSha256": "b95e03aacb622fa0e38647638b65e86339b213d583a99c0f9ca24d328af4dbd8",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4aa29c12eff561c9cf91a78bc8cc396241c88de3f9f8087e71cacafd720031c7"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "497c141c30a5d073c4e894b88410317fcb377b9194a3e284d0384a0364462c11"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "72f5280306110863a705b986b912e232c166076b8ab5d4bf1448b0a45ffb9d20"
+    },
+    {
+      "path": "sdk/ontology/actions/computeStewardshipPosture.ts",
+      "sha256": "cc8b176e3c5743ae7fc542eb802672a680b9d3d315b302bc51573e117922ed66"
+    },
+    {
+      "path": "sdk/ontology/actions/emitObservationDatom.ts",
+      "sha256": "28e2d6c330fae16d68d328f7b0017c08c8a04c7cc49373b9b9728039153c2a2f"
+    },
+    {
+      "path": "sdk/ontology/actions/flagDebrisHazard.ts",
+      "sha256": "c61d9e0f66378287bae6396d34cc197c15a7662da36d3af5030a375c2ca68097"
+    },
+    {
+      "path": "sdk/ontology/actions/ingestOrbitalRegime.ts",
+      "sha256": "752d991e98b31cb7536b8d1fd9cb524acdf780e0beeef1192c256fc12913e3b4"
+    },
+    {
+      "path": "sdk/ontology/actions/publishSocialReport.ts",
+      "sha256": "c7e3300bb0f0276e359436fc81905d74167f5bf081b48525bbdf6e2ebedc4b1a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0f5777153c50d861e4fdb0ce867abf43f7663a8477d0beee0c44cc61fd108172"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "500af15928eb97fe2faf95826d6a18e3fdb67a584a30edeb51750694a75c931a"
+    },
+    {
+      "path": "sdk/ontology/objects/DebrisHazard.ts",
+      "sha256": "ac0acd347aa241551fac0a93083496c256c76b40d33fb9c5fa4902f0071ae6be"
+    },
+    {
+      "path": "sdk/ontology/objects/ObservationDatom.ts",
+      "sha256": "133eafc3a219f283f69427412025eec51bc74bc15b25fe870307d70f99b6aa90"
+    },
+    {
+      "path": "sdk/ontology/objects/OrbitalRegime.ts",
+      "sha256": "25f377c17ea2188abbd3785cf7e56a222d972812d25cacef4de1e67b6c50dfb1"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceDependency.ts",
+      "sha256": "f9a3d11eb7b6778af6baa08ca63953209cb0dcd5ac609356a54d289eb0257f46"
+    },
+    {
+      "path": "sdk/ontology/objects/SocialPublication.ts",
+      "sha256": "c6d524f4969d3c4fe80ea5a715f24298770ccbee688c207dbdf72e876e8686a0"
+    },
+    {
+      "path": "sdk/ontology/objects/StewardshipPosture.ts",
+      "sha256": "b5d3cb6e02ea414bdc81835c775b89ceaf039983991291055524f9f286ee015f"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
