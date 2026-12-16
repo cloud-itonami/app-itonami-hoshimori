@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-hoshimori under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,20 +128,24 @@ export const objOrbitalRegime = defineObject({
   apiName: "OrbitalRegime",
   displayName: "Orbital Regime",
   pluralDisplayName: "Orbital Regimes",
-  description: "A public orbital regime (LEO, MEO, GEO, HEO, etc.) observed by the Hoshimori observatory for stewardship classification.",
+  description: "A publicly observable orbital regime characterized by altitude band, congestion level, and stewardship classification.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    regimeCode: str(),
+    regimeName: str(),
     altitudeBandKm: dbl(),
+    congestionLevel: str(),
+    ingestedAt: ts(),
     isMonitored: bool(),
-    lastObservedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +155,24 @@ export const objDebrisHazard = defineObject({
   apiName: "DebrisHazard",
   displayName: "Debris Hazard",
   pluralDisplayName: "Debris Hazards",
-  description: "A tracked debris object or hazard class posing collision or operational risk within an orbital regime.",
+  description: "A flagged orbital debris object or hazard zone requiring stewardship attention.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    hazardClass: str(),
+    hazardClassification: str(),
     estimatedMassKg: dbl(),
-    collisionProbability: dbl(),
-    detectedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    flaggedAt: ts(),
+    isResolved: bool(),
+    sourceRegimeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,43 +182,24 @@ export const objServiceDependency = defineObject({
   apiName: "ServiceDependency",
   displayName: "Service Dependency",
   pluralDisplayName: "Service Dependencys",
-  description: "A dependency relationship between orbital infrastructure and a service function, used to assess resilience.",
+  description: "A dependency relationship between orbital infrastructure services and stewardship operations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    serviceName: str(),
     dependencyType: str(),
     resilienceScore: dbl(),
-    isCritical: bool(),
     lastAssessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStewardshipPosture = defineObject({
-  apiName: "StewardshipPosture",
-  displayName: "Stewardship Posture",
-  pluralDisplayName: "Stewardship Postures",
-  description: "An aggregated stewardship and resilience posture derived from observed orbital regimes, hazards, and dependencies.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    postureLevel: str(),
-    congestionIndex: dbl(),
-    hazardCount: int(),
-    assessedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +209,48 @@ export const objObservationDatom = defineObject({
   apiName: "ObservationDatom",
   displayName: "Observation Datom",
   pluralDisplayName: "Observation Datoms",
-  description: "A single emitted datom from the Hoshimori observatory representing one observation fact about the orbital environment.",
+  description: "An emitted observation datom capturing a single factual observation from the observatory.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    datomType: str(),
-    sourceMethod: str(),
-    isVerified: bool(),
+    observationType: str(),
+    confidenceScore: dbl(),
     emittedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objStewardshipPosture = defineObject({
+  apiName: "StewardshipPosture",
+  displayName: "Stewardship Posture",
+  pluralDisplayName: "Stewardship Postures",
+  description: "A computed stewardship posture assessment for an orbital regime or service domain.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    postureRating: str(),
+    gapCount: int(),
+    computedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,7 +260,7 @@ export const objSocialPublication = defineObject({
   apiName: "SocialPublication",
   displayName: "Social Publication",
   pluralDisplayName: "Social Publications",
-  description: "A published social post or report derived from observatory findings, managed via the etzhayyim social-publication integration.",
+  description: "A published social report or coverage summary derived from observatory observations.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -207,12 +268,16 @@ export const objSocialPublication = defineObject({
     entityId: str(),
     publicationTitle: str(),
     publicationBody: str(),
-    isPublished: bool(),
     publishedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isArchived: bool(),
+    coveragePercent: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -241,14 +306,14 @@ export const linkRegimeContainsHazard = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegimeDependsOnService = defineLink({
-  apiName: "regimeDependsOnService",
+export const linkRegimeSupportsService = defineLink({
+  apiName: "regimeSupportsService",
   one: {
     object: objOrbitalRegime,
     metadata: {
-      apiName: "dependencies",
-      displayName: "dependencies",
-      pluralDisplayName: "dependencies",
+      apiName: "serviceDependencies",
+      displayName: "serviceDependencies",
+      pluralDisplayName: "serviceDependencies",
       visibility: "NORMAL",
     },
   },
@@ -264,19 +329,42 @@ export const linkRegimeDependsOnService = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkPostureAssessesRegime = defineLink({
-  apiName: "postureAssessesRegime",
+export const linkObservationRefinesRegime = defineLink({
+  apiName: "observationRefinesRegime",
   one: {
-    object: objStewardshipPosture,
+    object: objObservationDatom,
     metadata: {
-      apiName: "assessedRegimes",
-      displayName: "assessedRegimes",
-      pluralDisplayName: "assessedRegimes",
+      apiName: "observations",
+      displayName: "observations",
+      pluralDisplayName: "observations",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objOrbitalRegime,
+    metadata: {
+      apiName: "regime",
+      displayName: "regime",
+      pluralDisplayName: "regime",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkPostureAssessesService = defineLink({
+  apiName: "postureAssessesService",
+  one: {
+    object: objStewardshipPosture,
+    metadata: {
+      apiName: "assessedServices",
+      displayName: "assessedServices",
+      pluralDisplayName: "assessedServices",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objServiceDependency,
     metadata: {
       apiName: "posture",
       displayName: "posture",
@@ -287,42 +375,19 @@ export const linkPostureAssessesRegime = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkDatomObservesEntity = defineLink({
-  apiName: "datomObservesEntity",
-  one: {
-    object: objObservationDatom,
-    metadata: {
-      apiName: "observedRegimes",
-      displayName: "observedRegimes",
-      pluralDisplayName: "observedRegimes",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objOrbitalRegime,
-    metadata: {
-      apiName: "datom",
-      displayName: "datom",
-      pluralDisplayName: "datom",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkPublicationReportsPosture = defineLink({
-  apiName: "publicationReportsPosture",
+export const linkPublicationCitesObservation = defineLink({
+  apiName: "publicationCitesObservation",
   one: {
     object: objSocialPublication,
     metadata: {
-      apiName: "reportedPostures",
-      displayName: "reportedPostures",
-      pluralDisplayName: "reportedPostures",
+      apiName: "citedObservations",
+      displayName: "citedObservations",
+      pluralDisplayName: "citedObservations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objStewardshipPosture,
+    object: objObservationDatom,
     metadata: {
       apiName: "publication",
       displayName: "publication",
@@ -333,17 +398,63 @@ export const linkPublicationReportsPosture = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "orbitalStewardshipObservatoryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "orbitalStewardshipObservatoryGovernedRecords",
+      displayName: "orbitalStewardshipObservatoryGovernedRecords",
+      pluralDisplayName: "orbitalStewardshipObservatoryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrbitalRegime,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "orbitalStewardshipObservatoryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "orbitalStewardshipObservatoryDomainItems",
+      displayName: "orbitalStewardshipObservatoryDomainItems",
+      pluralDisplayName: "orbitalStewardshipObservatoryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOrbitalRegime,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionIngestOrbitalRegime = defineCreateObjectAction({
   objectType: objOrbitalRegime,
   apiName: "ingest-orbital-regime",
   displayName: "Ingest Orbital Regime",
-  description: "Ingests a new or updated orbital regime observation from the observatory data pipeline.",
+  description: "Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    regimeCode: reqStr(),
+    regimeName: reqStr(),
     altitudeBandKm: reqDbl(),
-    isMonitored: reqBool(),
+    congestionLevel: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -356,32 +467,13 @@ export const actionFlagDebrisHazard = defineCreateObjectAction({
   objectType: objDebrisHazard,
   apiName: "flag-debris-hazard",
   displayName: "Flag Debris Hazard",
-  description: "Flags a newly detected debris hazard and associates it with the relevant orbital regime.",
+  description: "Flags a detected orbital debris object as a hazard requiring stewardship attention within a specific regime.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    hazardClass: reqStr(),
+    hazardClassification: reqStr(),
     estimatedMassKg: reqDbl(),
-    collisionProbability: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputeStewardshipPosture = defineCreateObjectAction({
-  objectType: objStewardshipPosture,
-  apiName: "compute-stewardship-posture",
-  displayName: "Compute Stewardship Posture",
-  description: "Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    postureLevel: reqStr(),
-    congestionIndex: reqDbl(),
-    hazardCount: reqInt(),
+    flaggedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +486,32 @@ export const actionEmitObservationDatom = defineCreateObjectAction({
   objectType: objObservationDatom,
   apiName: "emit-observation-datom",
   displayName: "Emit Observation Datom",
-  description: "Emits a new observation datom from a Kotoba method into the observatory record.",
+  description: "Emits a new observation datom capturing a factual observation from the observatory pipeline.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    datomType: reqStr(),
-    sourceMethod: reqStr(),
-    isVerified: reqBool(),
+    observationType: reqStr(),
+    confidenceScore: reqDbl(),
+    emittedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeStewardshipPosture = defineCreateObjectAction({
+  objectType: objStewardshipPosture,
+  apiName: "compute-stewardship-posture",
+  displayName: "Compute Stewardship Posture",
+  description: "Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    postureRating: reqStr(),
+    gapCount: reqInt(),
+    computedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +524,13 @@ export const actionPublishSocialReport = defineCreateObjectAction({
   objectType: objSocialPublication,
   apiName: "publish-social-report",
   displayName: "Publish Social Report",
-  description: "Creates and publishes a social report derived from current stewardship posture data.",
+  description: "Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     publicationTitle: reqStr(),
     publicationBody: reqStr(),
-    isPublished: reqBool(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

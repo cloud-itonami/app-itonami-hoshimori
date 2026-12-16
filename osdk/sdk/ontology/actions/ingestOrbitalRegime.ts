@@ -17,6 +17,18 @@ export namespace ingestOrbitalRegime {
       nullable: false;
       type: 'double';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    congestionLevel: {
+      displayName: 'CongestionLevel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,22 +59,34 @@ export namespace ingestOrbitalRegime {
       nullable: false;
       type: 'string';
     };
-    isMonitored: {
-      displayName: 'IsMonitored';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastObservedAt: {
-      displayName: 'LastObservedAt';
+    ingestedAt: {
+      displayName: 'IngestedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
     };
-    regimeCode: {
-      displayName: 'RegimeCode';
+    isMonitored: {
+      displayName: 'IsMonitored';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    regimeName: {
+      displayName: 'RegimeName';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,10 +104,14 @@ export namespace ingestOrbitalRegime {
   };
 
   /**
-   * Ingests a new or updated orbital regime observation from the observatory data pipeline.
+   * Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.
    */
   export interface Params {
     readonly altitudeBandKm: ActionParam.PrimitiveType<'double'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly congestionLevel: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +123,15 @@ export namespace ingestOrbitalRegime {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isMonitored: ActionParam.PrimitiveType<'boolean'>;
+    readonly ingestedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly lastObservedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isMonitored?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly regimeCode: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly regimeName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace ingestOrbitalRegime {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Ingests a new or updated orbital regime observation from the observatory data pipeline.
+     * Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestOrbitalRegime.Params,
@@ -124,28 +156,32 @@ export namespace ingestOrbitalRegime {
 }
 
 /**
- * Ingests a new or updated orbital regime observation from the observatory data pipeline.
+ * Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"double">} altitudeBandKm
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} congestionLevel
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isMonitored
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastObservedAt]
- * @param {ActionParam.PrimitiveType<"string">} regimeCode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [ingestedAt]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isMonitored]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} regimeName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface ingestOrbitalRegime extends ActionDefinition<ingestOrbitalRegime.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestOrbitalRegime';
-    description: 'Ingests a new or updated orbital regime observation from the observatory data pipeline.';
+    description: 'Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.';
     displayName: 'Ingest Orbital Regime';
     modifiedEntities: {
       OrbitalRegime: {

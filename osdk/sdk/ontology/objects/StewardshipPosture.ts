@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { OrbitalRegime } from './OrbitalRegime.js';
-import type { SocialPublication } from './SocialPublication.js';
+import type { ServiceDependency } from './ServiceDependency.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,36 +17,37 @@ import type {
 
 export namespace StewardshipPosture {
   export type PropertyKeys =
-    | 'assessedAt'
-    | 'congestionIndex'
+    | 'canonicalTargetId'
+    | 'computedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gapCount'
     | 'governanceStatus'
-    | 'hazardCount'
-    | 'postureLevel'
+    | 'ontologyVerificationState'
+    | 'postureRating'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessedRegimes: OrbitalRegime.ObjectSet;
-    readonly publication: $SingleLinkAccessor<SocialPublication>;
+    readonly assessedServices: ServiceDependency.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CongestionIndex'
+     *   display name: 'ComputedAt'
      */
-    readonly congestionIndex: $PropType['double'] | undefined;
+    readonly computedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +75,33 @@ export namespace StewardshipPosture {
     /**
      *   property status: active
      *
+     *   display name: 'GapCount'
+     */
+    readonly gapCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazardCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hazardCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PostureLevel'
+     *   display name: 'PostureRating'
      */
-    readonly postureLevel: $PropType['string'] | undefined;
+    readonly postureRating: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +144,7 @@ export interface StewardshipPosture extends $ObjectTypeDefinition {
     strictProps: StewardshipPosture.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StewardshipPosture';
-    description: 'An aggregated stewardship and resilience posture derived from observed orbital regimes, hazards, and dependencies.';
+    description: 'A computed stewardship posture assessment for an orbital regime or service domain.';
     displayName: 'Stewardship Posture';
     icon: {
       type: 'blueprint';
@@ -141,14 +153,13 @@ export interface StewardshipPosture extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessedRegimes: $ObjectMetadata.Link<OrbitalRegime, true>;
-      publication: $ObjectMetadata.Link<SocialPublication, false>;
+      assessedServices: $ObjectMetadata.Link<ServiceDependency, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,15 +168,15 @@ export interface StewardshipPosture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AssessedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      assessedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CongestionIndex'
+       *   display name: 'ComputedAt'
        */
-      congestionIndex: $PropertyDef<'double', 'nullable', 'single'>;
+      computedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +204,33 @@ export interface StewardshipPosture extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GapCount'
+       */
+      gapCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazardCount'
+       *   display name: 'OntologyVerificationState'
        */
-      hazardCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PostureLevel'
+       *   display name: 'PostureRating'
        */
-      postureLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      postureRating: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

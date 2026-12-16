@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace emitObservationDatom {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    confidenceScore: {
+      displayName: 'ConfidenceScore';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    datomType: {
-      displayName: 'DatomType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -32,7 +38,7 @@ export namespace emitObservationDatom {
     emittedAt: {
       displayName: 'EmittedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     entityId: {
@@ -56,13 +62,25 @@ export namespace emitObservationDatom {
     isVerified: {
       displayName: 'IsVerified';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
     };
-    sourceMethod: {
-      displayName: 'SourceMethod';
+    observationType: {
+      displayName: 'ObservationType';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,16 +98,18 @@ export namespace emitObservationDatom {
   };
 
   /**
-   * Emits a new observation datom from a Kotoba method into the observatory record.
+   * Emits a new observation datom capturing a factual observation from the observatory pipeline.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly datomType: ActionParam.PrimitiveType<'string'>;
+    readonly confidenceScore: ActionParam.PrimitiveType<'double'>;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly emittedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly emittedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -97,9 +117,13 @@ export namespace emitObservationDatom {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isVerified: ActionParam.PrimitiveType<'boolean'>;
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sourceMethod: ActionParam.PrimitiveType<'string'>;
+    readonly observationType: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace emitObservationDatom {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Emits a new observation datom from a Kotoba method into the observatory record.
+     * Emits a new observation datom capturing a factual observation from the observatory pipeline.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: emitObservationDatom.Params,
@@ -124,28 +148,31 @@ export namespace emitObservationDatom {
 }
 
 /**
- * Emits a new observation datom from a Kotoba method into the observatory record.
+ * Emits a new observation datom capturing a factual observation from the observatory pipeline.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} confidenceScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} datomType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} [emittedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} emittedAt
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isVerified
- * @param {ActionParam.PrimitiveType<"string">} sourceMethod
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} observationType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface emitObservationDatom extends ActionDefinition<emitObservationDatom.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'emitObservationDatom';
-    description: 'Emits a new observation datom from a Kotoba method into the observatory record.';
+    description: 'Emits a new observation datom capturing a factual observation from the observatory pipeline.';
     displayName: 'Emit Observation Datom';
     modifiedEntities: {
       ObservationDatom: {

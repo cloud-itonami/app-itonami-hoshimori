@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishSocialReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coveragePercent: {
+      displayName: 'CoveragePercent';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +53,17 @@ export namespace publishSocialReport {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isArchived: {
+      displayName: 'IsArchived';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     publicationBody: {
       displayName: 'PublicationBody';
@@ -62,8 +80,14 @@ export namespace publishSocialReport {
     publishedAt: {
       displayName: 'PublishedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,13 @@ export namespace publishSocialReport {
   };
 
   /**
-   * Creates and publishes a social report derived from current stewardship posture data.
+   * Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coveragePercent?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +121,17 @@ export namespace publishSocialReport {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished: ActionParam.PrimitiveType<'boolean'>;
+    readonly isArchived?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publicationBody: ActionParam.PrimitiveType<'string'>;
 
     readonly publicationTitle: ActionParam.PrimitiveType<'string'>;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publishedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace publishSocialReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates and publishes a social report derived from current stewardship posture data.
+     * Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishSocialReport.Params,
@@ -124,28 +156,32 @@ export namespace publishSocialReport {
 }
 
 /**
- * Creates and publishes a social report derived from current stewardship posture data.
+ * Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coveragePercent]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPublished
+ * @param {ActionParam.PrimitiveType<"boolean">} [isArchived]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} publicationBody
  * @param {ActionParam.PrimitiveType<"string">} publicationTitle
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
+ * @param {ActionParam.PrimitiveType<"timestamp">} publishedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishSocialReport extends ActionDefinition<publishSocialReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishSocialReport';
-    description: 'Creates and publishes a social report derived from current stewardship posture data.';
+    description: 'Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.';
     displayName: 'Publish Social Report';
     modifiedEntities: {
       SocialPublication: {

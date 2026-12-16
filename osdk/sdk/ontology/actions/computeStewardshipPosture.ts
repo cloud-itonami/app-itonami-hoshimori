@@ -11,17 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeStewardshipPosture {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessedAt: {
-      displayName: 'AssessedAt';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    congestionIndex: {
-      displayName: 'CongestionIndex';
+    computedAt: {
+      displayName: 'ComputedAt';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,22 +47,34 @@ export namespace computeStewardshipPosture {
       nullable: false;
       type: 'string';
     };
+    gapCount: {
+      displayName: 'GapCount';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    hazardCount: {
-      displayName: 'HazardCount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    postureLevel: {
-      displayName: 'PostureLevel';
+    postureRating: {
+      displayName: 'PostureRating';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +92,12 @@ export namespace computeStewardshipPosture {
   };
 
   /**
-   * Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.
+   * Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.
    */
   export interface Params {
-    readonly assessedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly congestionIndex: ActionParam.PrimitiveType<'double'>;
+    readonly computedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +107,15 @@ export namespace computeStewardshipPosture {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gapCount: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hazardCount: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly postureLevel: ActionParam.PrimitiveType<'string'>;
+    readonly postureRating: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace computeStewardshipPosture {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.
+     * Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeStewardshipPosture.Params,
@@ -124,28 +140,30 @@ export namespace computeStewardshipPosture {
 }
 
 /**
- * Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.
+ * Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [assessedAt]
- * @param {ActionParam.PrimitiveType<"double">} congestionIndex
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} computedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} gapCount
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} hazardCount
- * @param {ActionParam.PrimitiveType<"string">} postureLevel
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} postureRating
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeStewardshipPosture extends ActionDefinition<computeStewardshipPosture.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeStewardshipPosture';
-    description: 'Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.';
+    description: 'Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.';
     displayName: 'Compute Stewardship Posture';
     modifiedEntities: {
       StewardshipPosture: {

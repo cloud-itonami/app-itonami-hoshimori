@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OrbitalRegime } from './OrbitalRegime.js';
+import type { StewardshipPosture } from './StewardshipPosture.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,34 @@ import type {
 
 export namespace ServiceDependency {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'dependencyType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCritical'
+    | 'isActive'
     | 'lastAssessedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resilienceScore'
+    | 'serviceName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly posture: $SingleLinkAccessor<StewardshipPosture>;
     readonly regime: $SingleLinkAccessor<OrbitalRegime>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +85,9 @@ export namespace ServiceDependency {
     /**
      *   property status: active
      *
-     *   display name: 'IsCritical'
+     *   display name: 'IsActive'
      */
-    readonly isCritical: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +97,27 @@ export namespace ServiceDependency {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ResilienceScore'
      */
     readonly resilienceScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceName'
+     */
+    readonly serviceName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface ServiceDependency extends $ObjectTypeDefinition {
     strictProps: ServiceDependency.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceDependency';
-    description: 'A dependency relationship between orbital infrastructure and a service function, used to assess resilience.';
+    description: 'A dependency relationship between orbital infrastructure services and stewardship operations.';
     displayName: 'Service Dependency';
     icon: {
       type: 'blueprint';
@@ -139,18 +169,25 @@ export interface ServiceDependency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      posture: $ObjectMetadata.Link<StewardshipPosture, false>;
       regime: $ObjectMetadata.Link<OrbitalRegime, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +227,9 @@ export interface ServiceDependency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCritical'
+       *   display name: 'IsActive'
        */
-      isCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +239,27 @@ export interface ServiceDependency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ResilienceScore'
        */
       resilienceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceName'
+       */
+      serviceName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

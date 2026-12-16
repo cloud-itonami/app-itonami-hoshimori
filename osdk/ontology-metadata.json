@@ -2,7 +2,7 @@
   "actionTypes": {
     "compute-stewardship-posture": {
       "apiName": "compute-stewardship-posture",
-      "description": "Aggregates regime, hazard, and dependency data to compute an updated stewardship posture.",
+      "description": "Computes an updated stewardship posture assessment based on current hazards, dependencies, and observations.",
       "displayName": "Compute Stewardship Posture",
       "operations": [
         {
@@ -11,21 +11,21 @@
         }
       ],
       "parameters": {
-        "assessedAt": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "computedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "AssessedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "congestionIndex": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "CongestionIndex",
+          "displayName": "ComputedAt",
           "required": true,
           "typeClasses": []
         },
@@ -83,6 +83,15 @@
             }
           }
         },
+        "gapCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GapCount",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -118,22 +127,31 @@
             }
           }
         },
-        "hazardCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "HazardCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "postureLevel": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PostureLevel",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "postureRating": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostureRating",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +178,7 @@
     },
     "emit-observation-datom": {
       "apiName": "emit-observation-datom",
-      "description": "Emits a new observation datom from a Kotoba method into the observatory record.",
+      "description": "Emits a new observation datom capturing a factual observation from the observatory pipeline.",
       "displayName": "Emit Observation Datom",
       "operations": [
         {
@@ -169,21 +187,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "confidenceScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceScore",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "datomType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DatomType",
           "required": true,
           "typeClasses": []
         },
@@ -202,7 +229,7 @@
           },
           "description": "",
           "displayName": "EmittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "entityId": {
@@ -282,16 +309,34 @@
           },
           "description": "",
           "displayName": "IsVerified",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sourceMethod": {
+        "observationType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceMethod",
+          "displayName": "ObservationType",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -318,7 +363,7 @@
     },
     "flag-debris-hazard": {
       "apiName": "flag-debris-hazard",
-      "description": "Flags a newly detected debris hazard and associates it with the relevant orbital regime.",
+      "description": "Flags a detected orbital debris object as a hazard requiring stewardship attention within a specific regime.",
       "displayName": "Flag Debris Hazard",
       "operations": [
         {
@@ -327,13 +372,13 @@
         }
       ],
       "parameters": {
-        "collisionProbability": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CollisionProbability",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -343,15 +388,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "detectedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "DetectedAt",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -408,6 +444,15 @@
             }
           }
         },
+        "flaggedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FlaggedAt",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -443,13 +488,49 @@
             }
           }
         },
-        "hazardClass": {
+        "hazardClassification": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "HazardClass",
+          "displayName": "HazardClassification",
           "required": true,
+          "typeClasses": []
+        },
+        "isResolved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsResolved",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceRegimeId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceRegimeId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +557,7 @@
     },
     "ingest-orbital-regime": {
       "apiName": "ingest-orbital-regime",
-      "description": "Ingests a new or updated orbital regime observation from the observatory data pipeline.",
+      "description": "Ingests a new or updated orbital regime record from the merged orbit catalog into the observatory ontology.",
       "displayName": "Ingest Orbital Regime",
       "operations": [
         {
@@ -491,6 +572,24 @@
           },
           "description": "",
           "displayName": "AltitudeBandKm",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "congestionLevel": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CongestionLevel",
           "required": true,
           "typeClasses": []
         },
@@ -583,31 +682,49 @@
             }
           }
         },
+        "ingestedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IngestedAt",
+          "required": false,
+          "typeClasses": []
+        },
         "isMonitored": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "IsMonitored",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastObservedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastObservedAt",
           "required": false,
           "typeClasses": []
         },
-        "regimeCode": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RegimeCode",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "regimeName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegimeName",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +751,7 @@
     },
     "publish-social-report": {
       "apiName": "publish-social-report",
-      "description": "Creates and publishes a social report derived from current stewardship posture data.",
+      "description": "Publishes a coverage report or social summary derived from accumulated observations and stewardship assessments.",
       "displayName": "Publish Social Report",
       "operations": [
         {
@@ -643,6 +760,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coveragePercent": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoveragePercent",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -732,13 +867,22 @@
             }
           }
         },
-        "isPublished": {
+        "isArchived": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsPublished",
-          "required": true,
+          "displayName": "IsArchived",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "publicationBody": {
@@ -765,6 +909,15 @@
           },
           "description": "",
           "displayName": "PublishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-hoshimori under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "DebrisHazard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -925,7 +1070,7 @@
         "aliases": [],
         "apiName": "DebrisHazard",
         "datasources": [],
-        "description": "A tracked debris object or hazard class posing collision or operational risk within an orbital regime.",
+        "description": "A flagged orbital debris object or hazard zone requiring stewardship attention.",
         "displayName": "Debris Hazard",
         "icon": {
           "color": "#2D72D2",
@@ -935,12 +1080,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "collisionProbability": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "CollisionProbability",
-            "rid": "ri.DebrisHazard.collisionProbability",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.DebrisHazard.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -953,18 +1098,6 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.DebrisHazard.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "detectedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "DetectedAt",
-            "rid": "ri.DebrisHazard.detectedAt",
             "status": {
               "type": "active"
             },
@@ -1019,6 +1152,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "flaggedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FlaggedAt",
+            "rid": "ri.DebrisHazard.flaggedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1031,12 +1176,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardClass": {
+          "hazardClassification": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "HazardClass",
-            "rid": "ri.DebrisHazard.hazardClass",
+            "displayName": "HazardClassification",
+            "rid": "ri.DebrisHazard.hazardClassification",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isResolved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsResolved",
+            "rid": "ri.DebrisHazard.isResolved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.DebrisHazard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.DebrisHazard.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceRegimeId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceRegimeId",
+            "rid": "ri.DebrisHazard.sourceRegimeId",
             "status": {
               "type": "active"
             },
@@ -1077,7 +1270,7 @@
     "ObservationDatom": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1086,11 +1279,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "observedRegimes",
+          "apiName": "observations",
           "cardinality": "MANY",
-          "displayName": "observedRegimes",
-          "linkTypeRid": "ri.ObservationDatom.datom-observes-entity.OrbitalRegime",
+          "displayName": "observations",
+          "linkTypeRid": "ri.ObservationDatom.observation-refines-regime.OrbitalRegime",
           "objectTypeApiName": "OrbitalRegime",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "publication",
+          "cardinality": "ONE",
+          "displayName": "publication",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SocialPublication.publication-cites-observation.ObservationDatom",
+          "objectTypeApiName": "SocialPublication",
           "status": "ACTIVE"
         }
       ],
@@ -1098,7 +1300,7 @@
         "aliases": [],
         "apiName": "ObservationDatom",
         "datasources": [],
-        "description": "A single emitted datom from the Hoshimori observatory representing one observation fact about the orbital environment.",
+        "description": "An emitted observation datom capturing a single factual observation from the observatory.",
         "displayName": "Observation Datom",
         "icon": {
           "color": "#2D72D2",
@@ -1108,24 +1310,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ObservationDatom.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ObservationDatom.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "datomType": {
+          "confidenceScore": {
             "dataType": {
-              "type": "string"
+              "type": "double"
             },
-            "displayName": "DatomType",
-            "rid": "ri.ObservationDatom.datomType",
+            "displayName": "ConfidenceScore",
+            "rid": "ri.ObservationDatom.confidenceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ObservationDatom.createdAt",
             "status": {
               "type": "active"
             },
@@ -1204,12 +1418,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceMethod": {
+          "observationType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceMethod",
-            "rid": "ri.ObservationDatom.sourceMethod",
+            "displayName": "ObservationType",
+            "rid": "ri.ObservationDatom.observationType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ObservationDatom.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ObservationDatom.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1250,7 +1488,7 @@
     "OrbitalRegime": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1267,29 +1505,38 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "dependencies",
+          "apiName": "serviceDependencies",
           "cardinality": "MANY",
-          "displayName": "dependencies",
-          "linkTypeRid": "ri.OrbitalRegime.regime-depends-on-service.ServiceDependency",
+          "displayName": "serviceDependencies",
+          "linkTypeRid": "ri.OrbitalRegime.regime-supports-service.ServiceDependency",
           "objectTypeApiName": "ServiceDependency",
           "status": "ACTIVE"
         },
         {
-          "apiName": "posture",
+          "apiName": "regime",
           "cardinality": "ONE",
-          "displayName": "posture",
+          "displayName": "regime",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.StewardshipPosture.posture-assesses-regime.OrbitalRegime",
-          "objectTypeApiName": "StewardshipPosture",
+          "linkTypeRid": "ri.ObservationDatom.observation-refines-regime.OrbitalRegime",
+          "objectTypeApiName": "ObservationDatom",
           "status": "ACTIVE"
         },
         {
-          "apiName": "datom",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "datom",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ObservationDatom.datom-observes-entity.OrbitalRegime",
-          "objectTypeApiName": "ObservationDatom",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.orbital-stewardship-observatory-to-repository-anchor.OrbitalRegime",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.orbital-stewardship-observatory-to-canonical-parent.OrbitalRegime",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1297,7 +1544,7 @@
         "aliases": [],
         "apiName": "OrbitalRegime",
         "datasources": [],
-        "description": "A public orbital regime (LEO, MEO, GEO, HEO, etc.) observed by the Hoshimori observatory for stewardship classification.",
+        "description": "A publicly observable orbital regime characterized by altitude band, congestion level, and stewardship classification.",
         "displayName": "Orbital Regime",
         "icon": {
           "color": "#2D72D2",
@@ -1313,6 +1560,30 @@
             },
             "displayName": "AltitudeBandKm",
             "rid": "ri.OrbitalRegime.altitudeBandKm",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OrbitalRegime.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "congestionLevel": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CongestionLevel",
+            "rid": "ri.OrbitalRegime.congestionLevel",
             "status": {
               "type": "active"
             },
@@ -1379,6 +1650,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ingestedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IngestedAt",
+            "rid": "ri.OrbitalRegime.ingestedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "isMonitored": {
             "dataType": {
               "type": "boolean"
@@ -1391,24 +1674,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastObservedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastObservedAt",
-            "rid": "ri.OrbitalRegime.lastObservedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OrbitalRegime.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "regimeCode": {
+          "regimeName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RegimeCode",
-            "rid": "ri.OrbitalRegime.regimeCode",
+            "displayName": "RegimeName",
+            "rid": "ri.OrbitalRegime.regimeName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OrbitalRegime.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1449,7 +1744,7 @@
     "ServiceDependency": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1462,8 +1757,17 @@
           "cardinality": "ONE",
           "displayName": "regime",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OrbitalRegime.regime-depends-on-service.ServiceDependency",
+          "linkTypeRid": "ri.OrbitalRegime.regime-supports-service.ServiceDependency",
           "objectTypeApiName": "OrbitalRegime",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "posture",
+          "cardinality": "ONE",
+          "displayName": "posture",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.StewardshipPosture.posture-assesses-service.ServiceDependency",
+          "objectTypeApiName": "StewardshipPosture",
           "status": "ACTIVE"
         }
       ],
@@ -1471,7 +1775,7 @@
         "aliases": [],
         "apiName": "ServiceDependency",
         "datasources": [],
-        "description": "A dependency relationship between orbital infrastructure and a service function, used to assess resilience.",
+        "description": "A dependency relationship between orbital infrastructure services and stewardship operations.",
         "displayName": "Service Dependency",
         "icon": {
           "color": "#2D72D2",
@@ -1481,6 +1785,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceDependency.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1553,12 +1869,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCritical": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCritical",
-            "rid": "ri.ServiceDependency.isCritical",
+            "displayName": "IsActive",
+            "rid": "ri.ServiceDependency.isActive",
             "status": {
               "type": "active"
             },
@@ -1577,12 +1893,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceDependency.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceDependency.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "resilienceScore": {
             "dataType": {
               "type": "double"
             },
             "displayName": "ResilienceScore",
             "rid": "ri.ServiceDependency.resilienceScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceName",
+            "rid": "ri.ServiceDependency.serviceName",
             "status": {
               "type": "active"
             },
@@ -1623,7 +1975,7 @@
     "SocialPublication": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1632,11 +1984,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "reportedPostures",
+          "apiName": "citedObservations",
           "cardinality": "MANY",
-          "displayName": "reportedPostures",
-          "linkTypeRid": "ri.SocialPublication.publication-reports-posture.StewardshipPosture",
-          "objectTypeApiName": "StewardshipPosture",
+          "displayName": "citedObservations",
+          "linkTypeRid": "ri.SocialPublication.publication-cites-observation.ObservationDatom",
+          "objectTypeApiName": "ObservationDatom",
           "status": "ACTIVE"
         }
       ],
@@ -1644,7 +1996,7 @@
         "aliases": [],
         "apiName": "SocialPublication",
         "datasources": [],
-        "description": "A published social post or report derived from observatory findings, managed via the etzhayyim social-publication integration.",
+        "description": "A published social report or coverage summary derived from observatory observations.",
         "displayName": "Social Publication",
         "icon": {
           "color": "#2D72D2",
@@ -1654,6 +2006,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPublication.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coveragePercent": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoveragePercent",
+            "rid": "ri.SocialPublication.coveragePercent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1714,12 +2090,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublished": {
+          "isArchived": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublished",
-            "rid": "ri.SocialPublication.isPublished",
+            "displayName": "IsArchived",
+            "rid": "ri.SocialPublication.isArchived",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPublication.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1762,6 +2150,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPublication.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1796,7 +2196,7 @@
     "StewardshipPosture": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,20 +2205,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "assessedRegimes",
+          "apiName": "assessedServices",
           "cardinality": "MANY",
-          "displayName": "assessedRegimes",
-          "linkTypeRid": "ri.StewardshipPosture.posture-assesses-regime.OrbitalRegime",
-          "objectTypeApiName": "OrbitalRegime",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "publication",
-          "cardinality": "ONE",
-          "displayName": "publication",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPublication.publication-reports-posture.StewardshipPosture",
-          "objectTypeApiName": "SocialPublication",
+          "displayName": "assessedServices",
+          "linkTypeRid": "ri.StewardshipPosture.posture-assesses-service.ServiceDependency",
+          "objectTypeApiName": "ServiceDependency",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2217,7 @@
         "aliases": [],
         "apiName": "StewardshipPosture",
         "datasources": [],
-        "description": "An aggregated stewardship and resilience posture derived from observed orbital regimes, hazards, and dependencies.",
+        "description": "A computed stewardship posture assessment for an orbital regime or service domain.",
         "displayName": "Stewardship Posture",
         "icon": {
           "color": "#2D72D2",
@@ -1836,24 +2227,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "assessedAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "AssessedAt",
-            "rid": "ri.StewardshipPosture.assessedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StewardshipPosture.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "congestionIndex": {
+          "computedAt": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "CongestionIndex",
-            "rid": "ri.StewardshipPosture.congestionIndex",
+            "displayName": "ComputedAt",
+            "rid": "ri.StewardshipPosture.computedAt",
             "status": {
               "type": "active"
             },
@@ -1908,6 +2299,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gapCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GapCount",
+            "rid": "ri.StewardshipPosture.gapCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1920,24 +2323,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hazardCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "HazardCount",
-            "rid": "ri.StewardshipPosture.hazardCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StewardshipPosture.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "postureLevel": {
+          "postureRating": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PostureLevel",
-            "rid": "ri.StewardshipPosture.postureLevel",
+            "displayName": "PostureRating",
+            "rid": "ri.StewardshipPosture.postureRating",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StewardshipPosture.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "orbitalStewardshipObservatoryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "orbitalStewardshipObservatoryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.orbital-stewardship-observatory-to-repository-anchor.OrbitalRegime",
+          "objectTypeApiName": "OrbitalRegime",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "orbitalStewardshipObservatoryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "orbitalStewardshipObservatoryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.orbital-stewardship-observatory-to-canonical-parent.OrbitalRegime",
+          "objectTypeApiName": "OrbitalRegime",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiHoshimori",
-    "description": "Observation-only ontology mapping public orbital regimes, congestion, debris hazards, and service dependencies to stewardship and resilience posture.",
-    "displayName": "Hoshimori Orbital Stewardship Observatory",
+    "description": "Observation-only ontology mapping public orbital regimes, debris hazards, service dependencies, and stewardship posture for the Hoshimori observatory actor.",
+    "displayName": "Hoshimori Orbital Stewardship",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hoshimori-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
