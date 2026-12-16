@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-hoshimori-v1",
   "ontologyApiName": "cloudItonamiAppItonamiHoshimori",
-  "ontologySha256": "3de967583976846dc8b0bd8be85021595dbd9e4010f70915c275fee481266d35",
-  "ontologyMetadataSha256": "abad1eaad9d456710a2029c51de1b20b6114aba0493e000d47826b641b9c78be",
-  "sdkTreeSha256": "b95e03aacb622fa0e38647638b65e86339b213d583a99c0f9ca24d328af4dbd8",
-  "fileCount": 19,
+  "ontologySha256": "b1391f60dedf1fefe5a1801660b028463a4b25ea5cc66d616a47f79cdb4fa011",
+  "ontologyMetadataSha256": "0fa46f3bfeee1e63d7d33a31f9af829b9bde2ca71d4878995fce22338364f555",
+  "sdkTreeSha256": "c0b9816282e6d46fef1d9ffb9300faf0b81eee2e787123040cb3a1977d0501ba",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "497c141c30a5d073c4e894b88410317fcb377b9194a3e284d0384a0364462c11"
+      "sha256": "39ba0f497a7dd9870b6a209ca2d61a754b8521db9a38a60708f604248a91f816"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/computeStewardshipPosture.ts",
-      "sha256": "cc8b176e3c5743ae7fc542eb802672a680b9d3d315b302bc51573e117922ed66"
+      "sha256": "3453122c278c1f20ce0fc2b4d402bdb7a05160d273eee49cf2fb6869932800ad"
     },
     {
       "path": "sdk/ontology/actions/emitObservationDatom.ts",
-      "sha256": "28e2d6c330fae16d68d328f7b0017c08c8a04c7cc49373b9b9728039153c2a2f"
+      "sha256": "c44ebc25b411f0a55fe10b069e099efa0e387716d1382a8eade816f437b5a83f"
     },
     {
       "path": "sdk/ontology/actions/flagDebrisHazard.ts",
-      "sha256": "c61d9e0f66378287bae6396d34cc197c15a7662da36d3af5030a375c2ca68097"
+      "sha256": "9a4690458c090acd9e583de2ca1d53c54689675eb356cdcee296e3aebbf6f10d"
     },
     {
       "path": "sdk/ontology/actions/ingestOrbitalRegime.ts",
-      "sha256": "752d991e98b31cb7536b8d1fd9cb524acdf780e0beeef1192c256fc12913e3b4"
+      "sha256": "a8f8d2630d3ee0ff887925e0aabc9a05a5087d52e7b5cc596db2207475b85201"
     },
     {
       "path": "sdk/ontology/actions/publishSocialReport.ts",
-      "sha256": "c7e3300bb0f0276e359436fc81905d74167f5bf081b48525bbdf6e2ebedc4b1a"
+      "sha256": "9385d381094b5f508a083268fd66fad763b9289c83a215a2dd73f4c651696841"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "0f5777153c50d861e4fdb0ce867abf43f7663a8477d0beee0c44cc61fd108172"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "500af15928eb97fe2faf95826d6a18e3fdb67a584a30edeb51750694a75c931a"
+      "sha256": "866e1ca78a43aa9bebcaa46bd61f597ec5886238c1b0f8f4b6af8b091c548ca4"
     },
     {
       "path": "sdk/ontology/objects/DebrisHazard.ts",
-      "sha256": "ac0acd347aa241551fac0a93083496c256c76b40d33fb9c5fa4902f0071ae6be"
+      "sha256": "5f588a191829438322438982fc09a1cc5505407d433e59997cab16a6d76edf6c"
     },
     {
       "path": "sdk/ontology/objects/ObservationDatom.ts",
-      "sha256": "133eafc3a219f283f69427412025eec51bc74bc15b25fe870307d70f99b6aa90"
+      "sha256": "4ed00b9c53ed2f4069b182695b414f71b8b1a6588caebc3ab4e668df7cadec0e"
     },
     {
       "path": "sdk/ontology/objects/OrbitalRegime.ts",
-      "sha256": "25f377c17ea2188abbd3785cf7e56a222d972812d25cacef4de1e67b6c50dfb1"
+      "sha256": "78c15d548c009c5a3487c181ef6f564748af1beaf67e973b74336daab8d73c17"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "eb256518fe359c9b4e9d0fad6cbd550ee0b58cefb444ecf1ac3ef2e58adb6a17"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "8172ebcb98282989255aab1dbdaa0c62b01b4ca429e1a99f5c6f2af61632e888"
     },
     {
       "path": "sdk/ontology/objects/ServiceDependency.ts",
-      "sha256": "f9a3d11eb7b6778af6baa08ca63953209cb0dcd5ac609356a54d289eb0257f46"
+      "sha256": "7f9a3d87812c385b176a91d96d8bbe9cddb99986e7e81b0b51366ac7eae9d176"
     },
     {
       "path": "sdk/ontology/objects/SocialPublication.ts",
-      "sha256": "c6d524f4969d3c4fe80ea5a715f24298770ccbee688c207dbdf72e876e8686a0"
+      "sha256": "d7b3084e6dd9c3c1bda453f277074332e9de1130ce6ec986745585619cc9b511"
     },
     {
       "path": "sdk/ontology/objects/StewardshipPosture.ts",
-      "sha256": "b5d3cb6e02ea414bdc81835c775b89ceaf039983991291055524f9f286ee015f"
+      "sha256": "f424d29ad39a77cfa7de8f206449d697e9016c0e5e57991982e38c52c70ef31f"
     },
     {
       "path": "sdk/ontology/queries.ts",

@@ -17,15 +17,19 @@ import type {
 
 export namespace DebrisHazard {
   export type PropertyKeys =
-    | 'collisionProbability'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'detectedAt'
     | 'egressPermitted'
     | 'entityId'
     | 'estimatedMassKg'
     | 'executionMode'
+    | 'flaggedAt'
     | 'governanceStatus'
-    | 'hazardClass'
+    | 'hazardClassification'
+    | 'isResolved'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sourceRegimeId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,21 +41,15 @@ export namespace DebrisHazard {
     /**
      *   property status: active
      *
-     *   display name: 'CollisionProbability'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collisionProbability: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DetectedAt'
-     */
-    readonly detectedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +77,45 @@ export namespace DebrisHazard {
     /**
      *   property status: active
      *
+     *   display name: 'FlaggedAt'
+     */
+    readonly flaggedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HazardClass'
+     *   display name: 'HazardClassification'
      */
-    readonly hazardClass: $PropType['string'] | undefined;
+    readonly hazardClassification: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsResolved'
+     */
+    readonly isResolved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRegimeId'
+     */
+    readonly sourceRegimeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface DebrisHazard extends $ObjectTypeDefinition {
     strictProps: DebrisHazard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'DebrisHazard';
-    description: 'A tracked debris object or hazard class posing collision or operational risk within an orbital regime.';
+    description: 'A flagged orbital debris object or hazard zone requiring stewardship attention.';
     displayName: 'Debris Hazard';
     icon: {
       type: 'blueprint';
@@ -139,10 +167,10 @@ export interface DebrisHazard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       regime: $ObjectMetadata.Link<OrbitalRegime, false>;
@@ -154,21 +182,15 @@ export interface DebrisHazard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CollisionProbability'
+       *   display name: 'CanonicalTargetId'
        */
-      collisionProbability: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DetectedAt'
-       */
-      detectedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +218,45 @@ export interface DebrisHazard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FlaggedAt'
+       */
+      flaggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HazardClass'
+       *   display name: 'HazardClassification'
        */
-      hazardClass: $PropertyDef<'string', 'nullable', 'single'>;
+      hazardClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsResolved'
+       */
+      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRegimeId'
+       */
+      sourceRegimeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

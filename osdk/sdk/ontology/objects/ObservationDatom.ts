@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { OrbitalRegime } from './OrbitalRegime.js';
+import type { SocialPublication } from './SocialPublication.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +18,45 @@ import type {
 
 export namespace ObservationDatom {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'confidenceScore'
     | 'createdAt'
-    | 'datomType'
     | 'egressPermitted'
     | 'emittedAt'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isVerified'
-    | 'sourceMethod'
+    | 'observationType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly observedRegimes: OrbitalRegime.ObjectSet;
+    readonly observations: OrbitalRegime.ObjectSet;
+    readonly publication: $SingleLinkAccessor<SocialPublication>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DatomType'
+     *   display name: 'ConfidenceScore'
      */
-    readonly datomType: $PropType['string'] | undefined;
+    readonly confidenceScore: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +96,21 @@ export namespace ObservationDatom {
     /**
      *   property status: active
      *
-     *   display name: 'SourceMethod'
+     *   display name: 'ObservationType'
      */
-    readonly sourceMethod: $PropType['string'] | undefined;
+    readonly observationType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +153,7 @@ export interface ObservationDatom extends $ObjectTypeDefinition {
     strictProps: ObservationDatom.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ObservationDatom';
-    description: 'A single emitted datom from the Hoshimori observatory representing one observation fact about the orbital environment.';
+    description: 'An emitted observation datom capturing a single factual observation from the observatory.';
     displayName: 'Observation Datom';
     icon: {
       type: 'blueprint';
@@ -139,13 +162,14 @@ export interface ObservationDatom extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      observedRegimes: $ObjectMetadata.Link<OrbitalRegime, true>;
+      observations: $ObjectMetadata.Link<OrbitalRegime, true>;
+      publication: $ObjectMetadata.Link<SocialPublication, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +178,21 @@ export interface ObservationDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DatomType'
+       *   display name: 'ConfidenceScore'
        */
-      datomType: $PropertyDef<'string', 'nullable', 'single'>;
+      confidenceScore: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +232,21 @@ export interface ObservationDatom extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceMethod'
+       *   display name: 'ObservationType'
        */
-      sourceMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      observationType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

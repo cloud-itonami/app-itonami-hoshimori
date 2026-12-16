@@ -3,8 +3,9 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { DebrisHazard } from './DebrisHazard.js';
 import type { ServiceDependency } from './ServiceDependency.js';
-import type { StewardshipPosture } from './StewardshipPosture.js';
 import type { ObservationDatom } from './ObservationDatom.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -21,22 +22,27 @@ import type {
 export namespace OrbitalRegime {
   export type PropertyKeys =
     | 'altitudeBandKm'
+    | 'canonicalTargetId'
+    | 'congestionLevel'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ingestedAt'
     | 'isMonitored'
-    | 'lastObservedAt'
-    | 'regimeCode'
+    | 'ontologyVerificationState'
+    | 'regimeName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly datom: $SingleLinkAccessor<ObservationDatom>;
-    readonly dependencies: ServiceDependency.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly hazards: DebrisHazard.ObjectSet;
-    readonly posture: $SingleLinkAccessor<StewardshipPosture>;
+    readonly regime: $SingleLinkAccessor<ObservationDatom>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly serviceDependencies: ServiceDependency.ObjectSet;
   }
 
   export interface Props {
@@ -46,6 +52,18 @@ export namespace OrbitalRegime {
      *   display name: 'AltitudeBandKm'
      */
     readonly altitudeBandKm: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CongestionLevel'
+     */
+    readonly congestionLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,21 +97,33 @@ export namespace OrbitalRegime {
     /**
      *   property status: active
      *
+     *   display name: 'IngestedAt'
+     */
+    readonly ingestedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'IsMonitored'
      */
     readonly isMonitored: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastObservedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastObservedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegimeCode'
+     *   display name: 'RegimeName'
      */
-    readonly regimeCode: $PropType['string'] | undefined;
+    readonly regimeName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -136,7 +166,7 @@ export interface OrbitalRegime extends $ObjectTypeDefinition {
     strictProps: OrbitalRegime.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OrbitalRegime';
-    description: 'A public orbital regime (LEO, MEO, GEO, HEO, etc.) observed by the Hoshimori observatory for stewardship classification.';
+    description: 'A publicly observable orbital regime characterized by altitude band, congestion level, and stewardship classification.';
     displayName: 'Orbital Regime';
     icon: {
       type: 'blueprint';
@@ -145,16 +175,17 @@ export interface OrbitalRegime extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      datom: $ObjectMetadata.Link<ObservationDatom, false>;
-      dependencies: $ObjectMetadata.Link<ServiceDependency, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       hazards: $ObjectMetadata.Link<DebrisHazard, true>;
-      posture: $ObjectMetadata.Link<StewardshipPosture, false>;
+      regime: $ObjectMetadata.Link<ObservationDatom, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      serviceDependencies: $ObjectMetadata.Link<ServiceDependency, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -166,6 +197,18 @@ export interface OrbitalRegime extends $ObjectTypeDefinition {
        *   display name: 'AltitudeBandKm'
        */
       altitudeBandKm: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CongestionLevel'
+       */
+      congestionLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,21 +242,33 @@ export interface OrbitalRegime extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IngestedAt'
+       */
+      ingestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'IsMonitored'
        */
       isMonitored: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastObservedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastObservedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegimeCode'
+       *   display name: 'RegimeName'
        */
-      regimeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      regimeName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
